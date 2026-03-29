@@ -1,0 +1,98 @@
+﻿UIR|4
+count=4
+[STEP]
+type=LeftClick
+windowTitle=
+windowClass=Shell_TrayWnd
+processName=explorer.exe
+automationId=Appid: {6D809377-6AF0-444B-8957-A3773F02200E}\\Notepad++\\notepad++.exe
+name=Notepad++ - 1 running window
+className=Taskbar.TaskListButtonAutomationPeer
+controlType=Button
+clickImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\element\\element_step_1.bmp
+fullScreenImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\window\\window_step_1.bmp
+elementImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\element\\element_step_1.bmp
+windowImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\window\\window_step_1.bmp
+xPath=Pane\t\tDesktop 2\pPane\t\tTaskbar\pPane\t\t\pPane\tTaskbarFrame\t\pButton\tAppid: {6D809377-6AF0-444B-8957-A3773F02200E}\\Notepad++\\notepad++.exe\tNotepad++ - 1 running window
+pid=10908
+screenRect=1180,1020,1235,1080
+windowRelativeRect=1180,0,1235,60
+clickPointScreen=1207,1069
+clickPointWindow=1207,49
+clickOffset=27,49
+clickAnchorX=0.4909090909
+clickAnchorY=0.8166666667
+parentChain=Taskbar|Desktop 2
+[/STEP]
+[STEP]
+type=LeftClick
+windowTitle=D:\\Download\\INDEX.html - Notepad++
+windowClass=Notepad++
+processName=notepad++.exe
+automationId=
+name=Maximize
+className=
+controlType=Button
+clickImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\element\\element_step_2.bmp
+fullScreenImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\window\\window_step_2.bmp
+elementImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\element\\element_step_2.bmp
+windowImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\window\\window_step_2.bmp
+xPath=Window\t\tD:\\Download\\INDEX.html - Notepad++\p\t\t\pButton\t\tMaximize
+pid=19924
+screenRect=1045,152,1104,189
+windowRelativeRect=897,1,956,38
+clickPointScreen=1071,181
+clickPointWindow=923,30
+clickOffset=26,29
+clickAnchorX=0.4406779661
+clickAnchorY=0.7837837838
+parentChain=D:\\Download\\INDEX.html - Notepad++|Desktop 2
+[/STEP]
+[STEP]
+type=LeftClick
+windowTitle=D:\\Download\\INDEX.html - Notepad++
+windowClass=Notepad++
+processName=notepad++.exe
+automationId=
+name=<?xml version="1.0" encoding="utf-8"?>\r\n<!DOCTYPE html>\r\n<html xmlns="http://www.w3.org/1999/xhtml"\r\n      xmlns:widget="http://www.netvibes.com/ns/">\r\n\r\n<head>\r\n    <meta name="author" content="Vedant"/>\r\n    <meta name="apiVersion" content="1.3"/>\r\n    <meta name="debugMode" content="true"/>\r\n\r\n    <script type="text/javascript">\r\n        (function () {\r\n\r\n            var myWidget = {\r\n                onLoad: function () {\r\n                   widget.body.innerHTML =\r\n                    "<h1>Widget Connected!</h1>" +\r\n                    "<p>Saish Ghatol Widget</p>";\r\n                }\r\n            };\r\n\r\n            function waitForWidget() {\r\n                if (typeof widget !== "undefined" & widget.body) {\r\n                    widget.addEvent("onLoad", myWidget.onLoad);\r\n                } else {\r\n                    setTimeout(waitForWidget, 100);\r\n                }\r\n            }\r\n\r\n            waitForWidget();\r\n\r\n        })();\r\n    </script>\r\n</head>\r\n\r\n<body>\r\n    <p>Loading...</p>\r\n</body>\r\n</html>
+className=Scintilla
+controlType=Pane
+clickImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\element\\element_step_3.bmp
+fullScreenImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\window\\window_step_3.bmp
+elementImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\element\\element_step_3.bmp
+windowImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\window\\window_step_3.bmp
+xPath=Window\t\tD:\\Download\\INDEX.html - Notepad++\pPane\t\t<?xml version="1.0" encoding="utf-8"?>\r\n<!DOCTYPE html>\r\n<html xmlns="http://www.w3.org/1999/xhtml"\r\n      xmlns:widget="http://www.netvibes.com/ns/">\r\n\r\n<head>\r\n    <meta name="author" content="Vedant"/>\r\n    <meta name="apiVersion" content="1.3"/>\r\n    <meta name="debugMode" content="true"/>\r\n\r\n    <script type="text/javascript">\r\n        (function () {\r\n\r\n            var myWidget = {\r\n                onLoad: function () {\r\n                   widget.body.innerHTML =\r\n                    "<h1>Widget Connected!</h1>" +\r\n                    "<p>Saish Ghatol Widget</p>";\r\n                }\r\n            };\r\n\r\n            function waitForWidget() {\r\n                if (typeof widget !== "undefined" & widget.body) {\r\n                    widget.addEvent("onLoad", myWidget.onLoad);\r\n                } else {\r\n                    setTimeout(waitForWidget, 100);\r\n                }\r\n            }\r\n\r\n            waitForWidget();\r\n\r\n        })();\r\n    </script>\r\n</head>\r\n\r\n<body>\r\n    <p>Loading...</p>\r\n</body>\r\n</html>
+pid=19924
+screenRect=2,115,1918,989
+windowRelativeRect=11,124,1927,998
+clickPointScreen=1071,181
+clickPointWindow=1080,190
+clickOffset=1069,66
+clickAnchorX=0.5579331942
+clickAnchorY=0.07551487414
+parentChain=D:\\Download\\INDEX.html - Notepad++|Desktop 2
+[/STEP]
+[STEP]
+type=LeftClick
+windowTitle=D:\\Download\\INDEX.html - Notepad++
+windowClass=Notepad++
+processName=notepad++.exe
+automationId=
+name=Close
+className=
+controlType=Button
+clickImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\element\\element_step_4.bmp
+fullScreenImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\window\\window_step_4.bmp
+elementImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\element\\element_step_4.bmp
+windowImagePath=D:\\Download\\UiaRe\\UiControlRecorder\\bin\\Debug\\screenshots\\window\\window_step_4.bmp
+xPath=Window\t\tD:\\Download\\INDEX.html - Notepad++\p\t\t\pButton\t\tClose
+pid=19924
+screenRect=1859,0,1920,28
+windowRelativeRect=1868,9,1929,37
+clickPointScreen=1899,15
+clickPointWindow=1908,24
+clickOffset=40,15
+clickAnchorX=0.6557377049
+clickAnchorY=0.5357142857
+parentChain=D:\\Download\\INDEX.html - Notepad++|Desktop 2
+[/STEP]

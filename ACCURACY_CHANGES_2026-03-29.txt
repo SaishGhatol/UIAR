@@ -1,0 +1,27 @@
+Accuracy improvements made on 2026-03-29
+
+1) UIA identity resolution improved
+- Reworked ElementResolver::FindElementByIdentity.
+- Instead of returning the first AutomationId/Name match, replay now scores all descendant candidates.
+- Scoring uses: AutomationId, Name, ClassName, ControlType, parent-chain similarity, geometry overlap with the recorded rect, and size similarity.
+- This reduces false-positive matches when multiple controls share the same text/name.
+
+2) OpenCV fallback improved
+- Enhanced template matching to use both CLAHE-normalized grayscale and edge-based matching.
+- Kept multi-scale search and ROI-first search.
+- Added a controlled relaxed threshold path when a strong near-match exists inside the hinted region.
+- This makes matching more resilient to DPI changes, theme differences, and minor rendering changes.
+
+3) Recorder target quality improved
+- Recorder now prefers the hover-derived UIA locator when it is stronger than the click-point locator.
+- This helps when the click lands on a tiny text fragment but the hover point still identifies the larger clickable parent.
+- Element screenshots now use a larger dynamic padding for tiny targets so the OpenCV template has more surrounding context.
+
+Files changed:
+- src/ElementResolver.cpp
+- src/OpenCvMatcher.cpp
+- src/RecorderEngine.cpp
+
+Notes:
+- No feature scope was changed: primary path is still UIA first, then OpenCV fallback.
+- I did not remove your existing screenshots/logging flow.

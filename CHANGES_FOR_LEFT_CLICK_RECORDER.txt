@@ -1,0 +1,8 @@
+Updated recorder/playback source changes:
+- recorder now captures per-step window screenshot and element screenshot
+- recorder stores clickOffset, elementImagePath, windowImagePath
+- serializer reads/writes new fields and remains backward-compatible with older scripts
+- playback OpenCV fallback prefers elementImagePath and applies recorded clickOffset
+- left-click-only recorder flow preserved
+
+Note: this zip contains source changes only. Build artifacts and Visual Studio cache folders were omitted to keep the package smaller.

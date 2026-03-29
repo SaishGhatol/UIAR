@@ -1,0 +1,10 @@
+{
+  "name": "uicontrolrecorder",
+  "version": "1.0.0",
+  "dependencies": [
+    {
+      "name": "opencv4",
+      "features": ["core", "imgcodecs", "imgproc"]
+    }
+  ]
+}

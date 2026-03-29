@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{F50C111A-1DB7-4E98-AF6C-6E12D4C22951}</ProjectGuid>
+    <RootNamespace>UiControlRecorder</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <!--
+    ═══════════════════════════════════════════════════════════════════
+    OpenCV path configuration — loaded from OpenCVConfig.props.
+    Edit  OpenCVConfig.props  (next to this .vcxproj) to set OpenCVDir
+    to your vcpkg x64-windows installation folder, e.g.:
+        C:\vcpkg\installed\x64-windows
+    ═══════════════════════════════════════════════════════════════════
+  -->
+  <Import Project="$(MSBuildProjectDirectory)\OpenCVConfig.props" Condition="exists('$(MSBuildProjectDirectory)\OpenCVConfig.props')" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)build\$(Configuration)\</IntDir>
+    <TargetName>UiControlRecorder</TargetName>
+  </PropertyGroup>
+  <!-- ── DEBUG ─────────────────────────────────────────────────────── -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>USE_OPENCV_FALLBACK;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;UNICODE;_UNICODE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(OpenCVInclude);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(OpenCVLibDebug);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <!--
+        opencv4 via vcpkg (vcpkg install opencv4[imgcodecs]:x64-windows)
+        core and imgproc are default features — only imgcodecs needs listing.
+        Individual module libs (no world lib in vcpkg opencv4):
+      -->
+      <AdditionalDependencies>opencv_core4d.lib;opencv_imgcodecs4d.lib;opencv_imgproc4d.lib;uiautomationcore.lib;ole32.lib;user32.lib;gdi32.lib;psapi.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <!-- ── RELEASE ───────────────────────────────────────────────────── -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>USE_OPENCV_FALLBACK;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;UNICODE;_UNICODE;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(OpenCVInclude);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(OpenCVLibRelease);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <!--
+        opencv4 via vcpkg (vcpkg install opencv4[imgcodecs]:x64-windows)
+        core and imgproc are default features — only imgcodecs needs listing.
+        Individual module libs (no world lib in vcpkg opencv4):
+      -->
+      <AdditionalDependencies>opencv_core4.lib;opencv_imgcodecs4.lib;opencv_imgproc4.lib;uiautomationcore.lib;ole32.lib;user32.lib;gdi32.lib;psapi.lib;shlwapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="src\ElementResolver.h" />
+    <ClInclude Include="src\InputExecutor.h" />
+    <ClInclude Include="src\Model.h" />
+    <ClInclude Include="src\OpenCvMatcher.h" />
+    <ClInclude Include="src\PlaybackEngine.h" />
+    <ClInclude Include="src\RecorderEngine.h" />
+    <ClInclude Include="src\ScriptSerializer.h" />
+    <ClInclude Include="src\UiaContext.h" />
+    <ClInclude Include="src\UiaUtils.h" />
+    <ClInclude Include="src\WinHelpers.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ElementResolver.cpp" />
+    <ClCompile Include="src\InputExecutor.cpp" />
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="src\OpenCvMatcher.cpp" />
+    <ClCompile Include="src\PlaybackEngine.cpp" />
+    <ClCompile Include="src\RecorderEngine.cpp" />
+    <ClCompile Include="src\ScriptSerializer.cpp" />
+    <ClCompile Include="src\UiaContext.cpp" />
+    <ClCompile Include="src\UiaUtils.cpp" />
+    <ClCompile Include="src\WinHelpers.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>
